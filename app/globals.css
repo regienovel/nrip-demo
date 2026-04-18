@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Thin, elegant scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-ink-300; }
+
+  /* Focus ring — accessible and branded */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-primary/40 ring-offset-2 ring-offset-ink-50 rounded-md;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-primary/20 text-brand-primary-800;
+  }
+}
+
+@layer components {
+  /* Kente accent — used sparingly per design system §13 */
+  .kente-strip {
+    background-image: repeating-linear-gradient(
+      90deg,
+      #0A6E4E 0 8px,
+      #B8860B 8px 12px,
+      #0C0A09 12px 14px,
+      #B8860B 14px 18px,
+      #8B1A1A 18px 24px,
+      #B8860B 24px 28px
+    );
+  }
+
+  .metric-card {
+    @apply bg-white border border-ink-200 rounded-lg p-5 shadow-card transition-all;
+  }
+
+  .metric-card:hover {
+    @apply shadow-raised border-ink-300;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-full border;
+  }
+
+  .pill-success { @apply bg-success-bg text-success border-success/20; }
+  .pill-warning { @apply bg-warning-bg text-warning border-warning/20; }
+  .pill-danger { @apply bg-danger-bg text-danger border-danger/20; }
+  .pill-info { @apply bg-info-bg text-info border-info/20; }
+  .pill-neutral { @apply bg-ink-100 text-ink-700 border-ink-200; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-all;
+    @apply focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-primary text-white hover:bg-brand-primary-600 active:bg-brand-primary-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white border border-ink-200 text-ink-900 hover:bg-ink-50 hover:border-ink-300;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-700 hover:bg-ink-100;
+  }
+
+  .demo-watermark {
+    @apply fixed bottom-4 right-4 z-50 text-[10px] tracking-[0.2em] font-mono
+           text-ink-400 pointer-events-none select-none;
+  }
+
+  .data-grid {
+    @apply w-full text-sm;
+  }
+  .data-grid th {
+    @apply text-xs font-medium text-ink-500 uppercase tracking-wide text-left py-2 px-3 border-b border-ink-200 bg-ink-50;
+  }
+  .data-grid td {
+    @apply py-3 px-3 border-b border-ink-100 text-ink-800;
+  }
+  .data-grid tbody tr:hover td {
+    @apply bg-ink-50;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* A faint dot grid used on shell backgrounds sparingly */
+  .bg-dot-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgba(10, 110, 78, 0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
